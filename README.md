@@ -10,9 +10,11 @@ Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen
 
 ### NOVA Voice
 
-Neue Antworten werden automatisch vorgelesen, wenn eine Gerätestimme verfügbar ist. Unter **NOVA Voice · Stimme** kannst du Stimme und Tempo auswählen, eine Hörprobe starten oder die automatische Ausgabe abschalten. **Vorlesen** wiederholt die letzte Antwort. Mit **Stopp** unterbrichst du sie. Die kleine Kugel pulsiert beim Sprechen.
+Im Textchat bleiben Antworten stumm. Mit **Vorlesen** hörst du die letzte Antwort auf Wunsch.
 
-Die Auswahl hängt von deinem Gerät ab. Online-Stimmen sind für jede Sitzung zunächst gesperrt, weil Sprachdienste Antworttexte verarbeiten können. Das Mikrofon startet erst nach einem Klick und deiner Freigabe. Prüfe den diktierten Text und sende ihn anschließend ab.
+Tippe auf **🎙 Sprechen**, bestätige den Sprachmodus und erlaube bei Bedarf den Mikrofonzugriff. Sobald „Ich höre zu …“ erscheint, stelle deine Frage. NOVA sendet die erkannte Frage automatisch ab, spricht die Antwort oder den ersten Treffer und hört anschließend wieder zu. Zum Beenden drückst du **Stopp** oder Escape. Während NOVA zuhört, kannst du auch „Stopp“ sagen. Beim Verlassen des Tabs endet der Sprachmodus.
+
+Der Browser kann Audio online verarbeiten. Der Chatverlauf bleibt lokal gespeichert. Spracherkennung und Stimmen hängen vom Gerät ab. Ohne passende Stimme erscheint die Antwort als Text. Unter **NOVA Voice · Stimme** kannst du die Stimme testen, das Tempo ändern und bei Bedarf Online-Stimmen zulassen, die Antworttexte an Sprachdienste senden können.
 
 ### Online-Wissen nutzen
 
