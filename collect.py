@@ -22,7 +22,12 @@ sources = [
 now=int(time.time())
 path=Path('site/wissen.json')
 old=json.loads(path.read_text())['items'] if path.exists() else []
-items={x['url']:x for x in old if now-x['seen']<30*86400}
+archive=Path('archive')
+knowledge=archive/'knowledge.json'
+prior=json.loads(knowledge.read_text()) if knowledge.exists() else []
+items={x['url']:x for x in old+prior}
+original=set(items)
+print('Previous Git entries:',len(prior),'Merged seed:',len(original))
 
 def get(url):
     req=Request(url,headers={'User-Agent':'NOVA-AI/2.0 (https://github.com/Brunoido90/NOVA-AI)'})
@@ -65,8 +70,8 @@ with ThreadPoolExecutor(3) as pool:
         print(topic,name,count)
 result=sorted(items.values(),key=lambda x:(x['seen'],x['date']),reverse=True)
 wiki=[x for x in result if x['source']=='Wikipedia']
-feed=[x for x in result if x['source']!='Wikipedia'][:280]
-if not ok: raise RuntimeError('Keine Quelle erreichbar. Letzte Veröffentlichung bleibt aktiv.')
+feed=[x for x in result if x['source']!='Wikipedia']
+if not ok and not items: raise RuntimeError('Keine Quelle erreichbar. Letzte Veröffentlichung bleibt aktiv.')
 path.write_text(json.dumps(dict(time=now,ok=ok,total=len(sources),items=wiki+feed),ensure_ascii=False))
 
 # Generate a browser search module from public articles only.
@@ -75,6 +80,7 @@ import subprocess
 from collections import defaultdict
 
 entries=wiki+feed
+assert original.issubset({x['url'] for x in entries}) and len(entries)==len(items)
 index=defaultdict(set)
 def normalize(word):
     return word.lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss')
@@ -131,3 +137,36 @@ for(const [word,ids] of Object.entries(rules)){
 }
 console.log(count,'Suchregeln getestet');'''
 subprocess.run(['node','--input-type=module','-e',checks],input=json.dumps(rules),text=True,check=True,timeout=30)
+
+
+# Version only the public data built on the runner. Never ingest browser data.
+if archive.is_dir():
+    from collections import Counter
+    def save(name,value):
+        target=archive/(name+'.json')
+        text=json.dumps(value,ensure_ascii=False,sort_keys=True,indent=1)+'\n'
+        assert json.loads(text)==value
+        target.write_text(text)
+    def load(name,default):
+        src=archive/(name+'.json')
+        return json.loads(src.read_text()) if src.exists() else default
+    memory=load('memory',{})
+    links=Counter()
+    for x in entries:
+        memory.setdefault(x['url'],x['seen'])
+        text=x['topic']+' '+x['title']+' '+x['body']
+        for sentence in re.split(r'[.!?;\n]+',text.lower()):
+            words=[w for w in re.findall('[a-zäöüß][a-zäöüß0-9]{2,39}',sentence) if w not in 'der die das und oder mit sind ist von eine ein den dem des aus für sich als auf durch bei wird einer eines auch nicht werden über nach'.split()]
+            pairs=set()
+            for j,a in enumerate(words):
+                for b in words[j+1:j+5]:
+                    if a!=b: pairs.add(' '.join(sorted([a,b])))
+            links.update(pairs)
+    history=load('learning-log',[])
+    history.append(dict(time=now,previous=len(prior),new=len(set(items)-set(x['url'] for x in prior)),total=len(entries),sources=ok,rules=len(rules),connections=len(links)))
+    save('knowledge',sorted(entries,key=lambda x:x['url']))
+    save('memory',memory)
+    save('synapses',dict(links))
+    save('skills',{'type':'normalized search keys and article counts','keys':{k:len(v) for k,v in rules.items()}})
+    save('learning-log',history)
+    print('Verified:',len(original),'previous URLs retained;',len(entries),'total;',len(history),'runs')
