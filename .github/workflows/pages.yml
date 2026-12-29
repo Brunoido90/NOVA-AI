@@ -1,5 +1,7 @@
 name: NOVA Pages
 on:
+  schedule:
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -20,6 +22,12 @@ jobs:
           rustc --edition 2021 --test nova.rs -o tests
           ./tests
           rustc --edition 2021 --target wasm32-unknown-unknown --crate-type cdylib -O nova.rs -o site/nova.wasm
+      - uses: actions/cache@v4
+        with:
+          path: site/wissen.json
+          key: nova-public-v1-${{ github.run_id }}
+          restore-keys: nova-public-v1-
+      - run: python3 collect.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
