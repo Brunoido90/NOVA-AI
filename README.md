@@ -4,11 +4,9 @@
 
 Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf deinem Computer, Tablet oder Smartphone. Den Quellcode musst du nicht herunterladen.
 
-**Zum Ausprobieren** klickst du auf „Beispielnotiz ausprobieren“ und sendest die vorbereitete Frage ab. NOVA zeigt dir die passende Textstelle aus deiner Bibliothek.
+**Zum Ausprobieren** schreibe „Quiz“ oder stelle eine Frage zu einem Begriff aus den Online-Quellen.
 
-Für eigene Inhalte kannst du Dateien hinzufügen oder eine Nachricht mit „Merke dir …“ beginnen. Deine Notizen und dein Chatverlauf werden in diesem Browser gespeichert.
-
-Die Quellensuche startet automatisch. Die optionale Browser-KI hängt von deinem Browser und Gerät ab und kann einen zusätzlichen Modell-Download erfordern.
+Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
 ### Online-Wissen nutzen
 
@@ -38,4 +36,4 @@ Mit **Quiz** erzeugst du aus einem verfügbaren Wikipedia-Text einen Lückentext
 
 Schreibe **Synapsen zu ESP32** oder gib in der Seitenleiste einen Begriff ein. NOVA zeigt bis zu sechs verwandte Begriffe mit ihrem Gewicht. Ein Paar zählt einmal pro Satz, wenn die Wörter höchstens vier Positionen auseinanderliegen, nachdem häufige Füllwörter entfernt wurden. Wiederholungen in anderen Sätzen verstärken die Verbindung. Das hilft, gleichwertige Suchtreffer zu sortieren.
 
-NOVA berechnet das Netz lokal aus Notizen, Dokumenten, eigenen Rechnern und den verfügbaren Online-Beiträgen. Beim Löschen oder Auslaufen von Quellen entfallen deren Beiträge. Zum Schutz des Browser-Speichers ist das Netz auf 60.000 verschiedene Verbindungen begrenzt. Die Gewichte beschreiben gemeinsames Auftreten, keine geprüften Fakten oder trainierten Modellparameter.
+NOVA berechnet das Netz lokal aus Dokumenten, eigenen Rechnern und den verfügbaren Online-Beiträgen. Beim Löschen oder Auslaufen von Quellen entfallen deren Beiträge. Zum Schutz des Browser-Speichers ist das Netz auf 60.000 verschiedene Verbindungen begrenzt. Die Gewichte beschreiben gemeinsames Auftreten, keine geprüften Fakten oder trainierten Modellparameter.
