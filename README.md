@@ -8,6 +8,12 @@ Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf d
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
+### NOVA Voice
+
+Neue Antworten werden automatisch vorgelesen, wenn eine Gerätestimme verfügbar ist. Unter **NOVA Voice · Stimme** kannst du Stimme und Tempo auswählen, eine Hörprobe starten oder die automatische Ausgabe abschalten. **Vorlesen** wiederholt die letzte Antwort. Mit **Stopp** unterbrichst du sie. Die kleine Kugel pulsiert beim Sprechen.
+
+Die Auswahl hängt von deinem Gerät ab. Online-Stimmen sind für jede Sitzung zunächst gesperrt, weil Sprachdienste Antworttexte verarbeiten können. Das Mikrofon startet erst nach einem Klick und deiner Freigabe. Prüfe den diktierten Text und sende ihn anschließend ab.
+
 ### Online-Wissen nutzen
 
 1. Öffne das Lernzentrum in der Seitenleiste (auf dem Handy über ☰).
