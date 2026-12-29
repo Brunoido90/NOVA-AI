@@ -8,6 +8,16 @@ Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf d
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
+### Gespräche ausprobieren
+
+Im Gesprächsmodus kannst du direkt nachhaken.
+
+- „Was sind 15 Prozent von 80?“ → „Und das mal 3?“ rechnet mit dem letzten Ergebnis weiter. Nutze dafür Ziffern. Ein neuer Chat setzt das Ergebnis zurück.
+- „Was gibt es Neues?“ zeigt Überschriften aus dem letzten Nachrichtenabruf. „Woher weißt du das?“ ruft die verlinkten Fundstellen der Antwort auf.
+- „Was kannst du?“ zeigt eine kurze Hilfe. Uhrzeit und Datum richten sich nach deinem Gerät.
+
+Beim Sprechen wartet NOVA in unterstützten Browsern nach einem erkannten Satz etwa anderthalb Sekunden auf eine Fortsetzung. Bei langen Antworten bleibt der vollständige Text im Chat sichtbar.
+
 ### NOVAs Sprachmodell
 
 NOVA lädt ihr [Wortfolgemodell](https://brunoido90.github.io/NOVA-AI/nova-model.json) automatisch von GitHub Pages. Der GitHub-Workflow trainiert es etwa alle sechs Stunden aus den aktuell gesammelten öffentlichen Überschriften und Wikipedia-Auszügen. Es zählt Wörter und Wortpaare und schätzt, wie wahrscheinlich ein Wort auf ein anderes folgt. NOVA bewertet damit passende Textstellen. Das Modell kann keine freien Texte wie ein großes Sprachmodell erzeugen.
