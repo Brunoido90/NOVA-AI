@@ -8,11 +8,13 @@ Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf d
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
-### Gespräch oder Quellensuche
+### NOVAs Sprachmodell
 
-NOVA startet im Modus **Gespräch**. Bei **Lokale Gesprächs-KI** kann ein Sprachmodell frei antworten. Es erhält bis zu zehn frühere Nachrichten in gekürzter Form sowie passende Textstellen. Prüfe wichtige Angaben anhand der Originalquellen.
+NOVA lädt ihr [Wortfolgemodell](https://brunoido90.github.io/NOVA-AI/nova-model.json) automatisch von GitHub Pages. Der GitHub-Workflow trainiert es etwa alle sechs Stunden aus den aktuell gesammelten öffentlichen Überschriften und Wikipedia-Auszügen. Es zählt Wörter und Wortpaare und schätzt, wie wahrscheinlich ein Wort auf ein anderes folgt. NOVA bewertet damit passende Textstellen. Das Modell kann keine freien Texte wie ein großes Sprachmodell erzeugen.
 
-**Basisdialog** versteht einfache Gesprächsmuster und ausgewählte Rückfragen, etwa „Worüber sprechen wir?“. Für freiere Antworten kannst du **Sprachmodell laden** wählen. Falls kein geeignetes Browsermodell vorhanden ist, bietet NOVA auf Geräten mit WebGPU ein zusätzliches lokales Modell an. Der Download braucht viel Speicher. Externer Code wird erst nach Bestätigung geladen. Im Modus **Quellensuche** erhältst du direkt die gefundenen Textstellen.
+Im Modus **Gespräch** nutzt NOVA zusätzlich eine bereits verfügbare deutsche Geräte-KI, wenn der Browser sie anbietet. Andernfalls antwortet der Basisdialog mit Gesprächsmustern und Auszügen. **Quellensuche** zeigt die direkten Treffer.
+
+NOVA gewichtet bekannte Wortpaare aus deinen eigenen Eingaben innerhalb der letzten 100 Chatnachrichten lokal. **Neuer Chat** löscht den Verlauf und setzt diese Anpassung zurück. Das öffentliche Modell erhält keine Chatbeiträge. Sprachdienste können Audio unabhängig davon online verarbeiten.
 
 ### NOVA Voice
 
