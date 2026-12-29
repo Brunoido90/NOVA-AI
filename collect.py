@@ -170,3 +170,29 @@ if archive.is_dir():
     save('skills',{'type':'normalized search keys and article counts','keys':{k:len(v) for k,v in rules.items()}})
     save('learning-log',history)
     print('Verified:',len(original),'previous URLs retained;',len(entries),'total;',len(history),'runs')
+
+# NOVA Wortmodell: smoothed German bigrams. No visitor data on this runner.
+from collections import Counter, defaultdict
+from math import isclose
+unigrams=Counter()
+transitions=defaultdict(Counter)
+for article in entries:
+    for field in ('title','body'):
+        for sentence in re.split(r'[.!?;\n]+',article[field].lower()):
+            tokens=re.findall(r'[a-zäöüß][a-zäöüß0-9]{1,39}',sentence)
+            unigrams.update(tokens)
+            for a,b in zip(tokens,tokens[1:]):
+                transitions[a][b]+=1
+size=sum(unigrams.values())
+assert size>0 and transitions
+# P(next|word) = (count(word,next) + 3*P(next))/(row_total + 3)
+rows={word:[sum(counts.values()),dict(counts)] for word,counts in transitions.items()}
+mass=sum(unigrams.values())/size
+for word,(total,counts) in rows.items():
+    assert all(k in unigrams and n>0 for k,n in counts.items())
+    assert isclose((sum(counts.values())+3*mass)/(total+3),1.0)
+params=dict(version=1,time=now,size=size,words=dict(unigrams),rows=rows)
+model_path=Path('site/nova-model.json')
+model_path.write_text(json.dumps(params,ensure_ascii=False,separators=(',',':')))
+assert json.loads(model_path.read_text())==params
+print('NOVA:',size,'tokens,',len(unigrams),'words,',sum(len(row[1]) for row in rows.values()),'bigrams')
