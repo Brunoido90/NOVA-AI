@@ -8,6 +8,12 @@ Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf d
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
+### Gespräch oder Quellensuche
+
+NOVA startet im Modus **Gespräch**. Bei **Lokale Gesprächs-KI** kann ein Sprachmodell frei antworten. Es erhält bis zu zehn frühere Nachrichten in gekürzter Form sowie passende Textstellen. Prüfe wichtige Angaben anhand der Originalquellen.
+
+**Basisdialog** versteht einfache Gesprächsmuster und ausgewählte Rückfragen, etwa „Worüber sprechen wir?“. Für freiere Antworten kannst du **Sprachmodell laden** wählen. Falls kein geeignetes Browsermodell vorhanden ist, bietet NOVA auf Geräten mit WebGPU ein zusätzliches lokales Modell an. Der Download braucht viel Speicher. Externer Code wird erst nach Bestätigung geladen. Im Modus **Quellensuche** erhältst du direkt die gefundenen Textstellen.
+
 ### NOVA Voice
 
 Im Textchat bleiben Antworten stumm. Mit **Vorlesen** hörst du die letzte Antwort auf Wunsch.
@@ -22,7 +28,7 @@ Der Browser kann Audio online verarbeiten. Der Chatverlauf bleibt lokal gespeich
 2. Das Online-Wissen ist immer aktiv. Unter **Quellen ansehen** findest du den letzten Stand und einen Themenfilter.
 3. Frage nach einem Begriff aus einer Überschrift. Öffne die verlinkten Originalquellen, um Angaben zu vergleichen.
 
-GitHub Actions ruft etwa alle sechs Stunden wechselnde Wikipedia-Auszüge und Schlagzeilen öffentlicher Feeds ab. Der Zeitplan läuft auch bei ausgeschaltetem Computer. Einzelne Quellen können ausfallen. Der Cache hält bis zu 280 Feed-Einträge sowie Wikipedia-Artikel vor und entfernt seit 30 Tagen nicht mehr abgerufene Einträge. [Wikipedia-Lizenz und Namensnennung über die jeweilige Artikelhistorie](https://creativecommons.org/licenses/by-sa/4.0/).
+GitHub Actions ruft etwa alle sechs Stunden wechselnde Wikipedia-Auszüge und Schlagzeilen öffentlicher Feeds ab. Der Zeitplan läuft auch bei ausgeschaltetem Computer. Einzelne Quellen können ausfallen. Der Cache kann ablaufen. [Wikipedia-Lizenz und Namensnennung über die jeweilige Artikelhistorie](https://creativecommons.org/licenses/by-sa/4.0/).
 
 NOVA lädt den Index beim Öffnen automatisch und danach alle sechs Stunden. Fragen und private Dokumente werden für die Recherche nicht hochgeladen. Bereits angezeigte Treffer bleiben im Chat. Die Suche nutzt einen regelmäßig aktualisierten Index. Sie trainiert keine Modellgewichte und prüft Aussagen nicht automatisch auf Wahrheit.
 
