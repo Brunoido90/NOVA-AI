@@ -68,3 +68,66 @@ wiki=[x for x in result if x['source']=='Wikipedia']
 feed=[x for x in result if x['source']!='Wikipedia'][:280]
 if not ok: raise RuntimeError('Keine Quelle erreichbar. Letzte Veröffentlichung bleibt aktiv.')
 path.write_text(json.dumps(dict(time=now,ok=ok,total=len(sources),items=wiki+feed),ensure_ascii=False))
+
+# Generate a browser search module from public articles only.
+# Only validated lowercase keys and numeric document positions enter the code.
+import subprocess
+from collections import defaultdict
+
+entries=wiki+feed
+index=defaultdict(set)
+def normalize(word):
+    return word.lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss')
+
+def keys(text):
+    for word in re.findall('[a-zäöüß0-9]+',text.lower()):
+        key=normalize(word)
+        if not 4<=len(key)<=48: continue
+        yield key
+        for suffix in ('en','er','es','e','n','s'):
+            if key.endswith(suffix) and len(key)-len(suffix)>=5:
+                yield key[:-len(suffix)]
+
+for pos,item in enumerate(entries):
+    for key in keys(item['title']+' '+item['topic']+' '+item['body']):
+        index[key].add(pos)
+
+# Reject frequent stems and empty rules. No source text is evaluated.
+rules={k:sorted(v) for k,v in sorted(index.items()) if len(v)<=max(3,len(entries)//3)}
+assert rules and all(re.fullmatch('[a-z0-9]{4,48}',k) for k in rules)
+lines=['export const version='+str(now)+';', 'export const count='+str(len(rules))+';',
+       'function lookup(k){switch(k){']
+for key,ids in rules.items():
+    lines.append('case '+json.dumps(key)+':return '+json.dumps(ids)+';')
+lines.append('default:return []}}')
+lines.append('''export function expand(words){
+  const ids=new Set();
+  for(const word of words){
+    const key=word.toLowerCase().replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').replaceAll('ß','ss');
+    const variants=[key];
+    for(const suffix of ['en','er','es','e','n','s']){
+      if(key.endsWith(suffix)&&key.length-suffix.length>=5)variants.push(key.slice(0,-suffix.length));
+    }
+    for(const v of variants)for(const i of lookup(v))ids.add(i);
+  }
+  return ids;
+}''')
+module=Path('site/suche.mjs')
+module.write_text('\n'.join(lines))
+# Exercise the generated module before GitHub Pages can publish it.
+checks='''import {count,expand,version} from './site/suche.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const rules=JSON.parse(fs.readFileSync(0,'utf8'));
+const data=JSON.parse(fs.readFileSync('site/wissen.json','utf8'));
+assert.equal(data.time,version);
+assert.equal(count,Object.keys(rules).length);
+assert.equal(expand([]).size,0);
+assert.equal(expand(['<script>']).size,0);
+for(const [word,ids] of Object.entries(rules)){
+  const hits=expand([word.toUpperCase()]);
+  for(const i of ids)assert(hits.has(i)&&data.items[i]);
+  if(word.length>=5)assert(expand([word+'en']).has(ids[0]));
+}
+console.log(count,'Suchregeln getestet');'''
+subprocess.run(['node','--input-type=module','-e',checks],input=json.dumps(rules),text=True,check=True,timeout=30)
