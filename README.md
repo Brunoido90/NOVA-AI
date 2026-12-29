@@ -19,3 +19,9 @@ Die Quellensuche startet automatisch. Die optionale Browser-KI hängt von deinem
 GitHub Actions ruft etwa alle sechs Stunden wechselnde Wikipedia-Auszüge und Schlagzeilen öffentlicher Feeds ab. Der Zeitplan läuft auch bei ausgeschaltetem Computer. Einzelne Quellen können ausfallen. Der Cache hält bis zu 280 Feed-Einträge sowie Wikipedia-Artikel vor und entfernt seit 30 Tagen nicht mehr abgerufene Einträge. [Wikipedia-Lizenz und Namensnennung über die jeweilige Artikelhistorie](https://creativecommons.org/licenses/by-sa/4.0/).
 
 NOVA lädt den Index beim Öffnen automatisch und danach alle sechs Stunden. Fragen und private Dokumente werden für die Recherche nicht hochgeladen. Bereits angezeigte Treffer bleiben im Chat. Die Suche nutzt einen regelmäßig aktualisierten Index. Sie trainiert keine Modellgewichte und prüft Aussagen nicht automatisch auf Wahrheit.
+
+### Automatische Sucherweiterungen
+
+Bei jedem erfolgreichen Abruf erzeugt NOVA aus öffentlichen Beiträgen ein neues Suchmodul für Wortformen und alternative Schreibweisen wie „ä“ und „ae“. GitHub Actions prüft die erzeugten Regeln vor der Veröffentlichung. Im Lernzentrum ist die Anzahl der Regeln sichtbar. Es gibt keinen Schalter dafür.
+
+Der Generator ist auf die öffentliche Suche begrenzt. Er verarbeitet keine privaten Notizen und ändert weder den übrigen Quellcode noch Berechtigungen. Bei einem fehlgeschlagenen Build bleibt die zuletzt veröffentlichte Version online.
