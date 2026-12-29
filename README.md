@@ -33,3 +33,9 @@ Schreibe im Chat **Lerne Quadrat: 1=1; 2=4; 3=9** und anschließend **Quadrat 7*
 **Funktionen** zeigt deine lokalen Rechner. **Vergiss Funktion Quadrat** entfernt den Rechner, der Chatverlauf bleibt erhalten.
 
 Mit **Quiz** erzeugst du aus einem verfügbaren Wikipedia-Text einen Lückentext. Schreibe **Antwort: dein Begriff** oder **Lösung** für die Auflösung mit Originalquelle.
+
+### Synapsen
+
+Schreibe **Synapsen zu ESP32** oder gib in der Seitenleiste einen Begriff ein. NOVA zeigt bis zu sechs verwandte Begriffe mit ihrem Gewicht. Ein Paar zählt einmal pro Satz, wenn die Wörter höchstens vier Positionen auseinanderliegen, nachdem häufige Füllwörter entfernt wurden. Wiederholungen in anderen Sätzen verstärken die Verbindung. Das hilft, gleichwertige Suchtreffer zu sortieren.
+
+NOVA berechnet das Netz lokal aus Notizen, Dokumenten, eigenen Rechnern und den verfügbaren Online-Beiträgen. Beim Löschen oder Auslaufen von Quellen entfallen deren Beiträge. Zum Schutz des Browser-Speichers ist das Netz auf 60.000 verschiedene Verbindungen begrenzt. Die Gewichte beschreiben gemeinsames Auftreten, keine geprüften Fakten oder trainierten Modellparameter.
