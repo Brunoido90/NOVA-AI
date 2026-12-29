@@ -13,9 +13,9 @@ Die Quellensuche startet automatisch. Die optionale Browser-KI hängt von deinem
 ### Online-Wissen nutzen
 
 1. Öffne das Lernzentrum in der Seitenleiste (auf dem Handy über ☰).
-2. Schalte **Online-Wissen nutzen** ein. Unter **Quellen ansehen** findest du den letzten Stand und einen Themenfilter.
+2. Das Online-Wissen ist immer aktiv. Unter **Quellen ansehen** findest du den letzten Stand und einen Themenfilter.
 3. Frage nach einem Begriff aus einer Überschrift. Öffne die verlinkten Originalquellen, um Angaben zu vergleichen.
 
 GitHub Actions ruft etwa alle sechs Stunden wechselnde Wikipedia-Auszüge und Schlagzeilen öffentlicher Feeds ab. Der Zeitplan läuft auch bei ausgeschaltetem Computer. Einzelne Quellen können ausfallen. Der Cache hält bis zu 280 Feed-Einträge sowie Wikipedia-Artikel vor und entfernt seit 30 Tagen nicht mehr abgerufene Einträge. [Wikipedia-Lizenz und Namensnennung über die jeweilige Artikelhistorie](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Der Schalter ist anfangs aus und steuert die Nutzung im eigenen Browser. Fragen und private Dokumente werden für die Recherche nicht hochgeladen. Bereits angezeigte Treffer bleiben im Chat. Die Suche nutzt einen regelmäßig aktualisierten Index. Sie trainiert keine Modellgewichte und prüft Aussagen nicht automatisch auf Wahrheit.
+NOVA lädt den Index beim Öffnen automatisch und danach alle sechs Stunden. Fragen und private Dokumente werden für die Recherche nicht hochgeladen. Bereits angezeigte Treffer bleiben im Chat. Die Suche nutzt einen regelmäßig aktualisierten Index. Sie trainiert keine Modellgewichte und prüft Aussagen nicht automatisch auf Wahrheit.
