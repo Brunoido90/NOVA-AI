@@ -25,3 +25,11 @@ NOVA lädt den Index beim Öffnen automatisch und danach alle sechs Stunden. Fra
 Bei jedem erfolgreichen Abruf erzeugt NOVA aus öffentlichen Beiträgen ein neues Suchmodul für Wortformen und alternative Schreibweisen wie „ä“ und „ae“. GitHub Actions prüft die erzeugten Regeln vor der Veröffentlichung. Im Lernzentrum ist die Anzahl der Regeln sichtbar. Es gibt keinen Schalter dafür.
 
 Der Generator ist auf die öffentliche Suche begrenzt. Er verarbeitet keine privaten Notizen und ändert weder den übrigen Quellcode noch Berechtigungen. Bei einem fehlgeschlagenen Build bleibt die zuletzt veröffentlichte Version online.
+
+### Eigene Funktionen lernen
+
+Schreibe im Chat **Lerne Quadrat: 1=1; 2=4; 3=9** und anschließend **Quadrat 7**. NOVA sucht eine Formel, die zu allen Beispielen passt. Sie prüft x, x², x³, √x, |x| und 1/x mit einem Faktor und einer addierten Zahl. Mehrere Formeln können dieselben Beispiele erklären. Prüfe das Ergebnis mit zusätzlichen Werten.
+
+**Funktionen** zeigt deine lokalen Rechner. **Vergiss Funktion Quadrat** entfernt den Rechner, der Chatverlauf bleibt erhalten.
+
+Mit **Quiz** erzeugst du aus einem verfügbaren Wikipedia-Text einen Lückentext. Schreibe **Antwort: dein Begriff** oder **Lösung** für die Auflösung mit Originalquelle.
