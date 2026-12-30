@@ -1,27 +1,25 @@
-# NOVA AI 3.1
+# NOVA AI 3.2
 
 ## [🚀 NOVA direkt im Browser starten](https://brunoido90.github.io/NOVA-AI/)
 
-Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf deinem Computer, Tablet oder Smartphone. Den Quellcode musst du nicht herunterladen.
+Für die Grundfunktionen brauchst du weder eine Installation noch ein GitHub-Konto. Öffne den Link auf deinem Computer, Tablet oder Smartphone. Den Quellcode musst du nicht herunterladen.
 
 **Zum Ausprobieren** schreibe „Quiz“ oder stelle eine Frage zu einem Begriff aus den Online-Quellen.
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
-### Freie Gespräche auf dem eigenen Gerät
+### Lokale Chatmodelle mit Ollama
 
-Öffne **Gespräch & KI** in der Seitenleiste. Auf dem Handy erreichst du sie über ☰.
+Unter **Gespräch & KI → Ollama · Uncensored** stehen ausschließlich diese vier Modelle zur Wahl. Die Bezeichnung stammt aus dem Ollama-Katalog. Wie ein Modell antwortet, kann variieren.
 
-- **Automatisch · sparsam** nutzt eine bereits verfügbare Geräte-KI oder den deutschsprachigen Basisdialog.
-- **Im Browser** stehen Qwen 2.5 mit 0.5B, 1.5B und 3B sowie Hermes 3 mit 8B zur Wahl. Beginne bei wenig Speicher mit 0.5B. [WebLLM](https://webllm.mlc.ai/) benötigt WebGPU und freien Grafikspeicher. NOVA zeigt vor dem Download die geschätzte Größe an. Warte, bis oben der Modellname erscheint. Die Auswahl gilt für diese Sitzung.
-- **Ollama oder LM Studio** benötigen einen laufenden lokalen Server auf 127.0.0.1 mit Port 11434 bzw. 1234. Wähle unter **Verarbeitung** den Dienst, klicke auf **Modelle suchen** und wähle ein lokal ausgeführtes Chatmodell. Der Dienst erhält auch Gesprächskontext und passende Dateiauszüge. Verwende keine Cloud-Weiterleitung.
-- Für weniger gefilterte Antworten kannst du in Ollama [Dolphin Mistral](https://ollama.com/library/dolphin-mistral) separat mit `ollama pull dolphin-mistral` laden. Das Antwortverhalten hängt vom Modell ab.
-- Bei Verbindungsproblemen prüfe die [Ollama-Freigabe](https://docs.ollama.com/faq) für den Ursprung `https://brunoido90.github.io`. Die Freigabe gilt für alle Seiten dieses Ursprungs. Halte den Server lokal und vermeide pauschale Freigaben. NOVA unterstützt keine Serveranmeldung. Falls der Browser den Zugriff sperrt, nutze ein Browsermodell.
-- Bei lokaler KI kannst du den Antwortstil und die Sprache auswählen. Die Spracheinstellung gilt auch für das Mikrofon. Verfügbare Stimmen hängen vom Gerät ab. Der Textchat bleibt stumm.
+- [dolphin-phi](https://ollama.com/library/dolphin-phi) mit `ollama pull dolphin-phi`
+- [dolphin-mistral](https://ollama.com/library/dolphin-mistral) mit `ollama pull dolphin-mistral`
+- [dolphin-mixtral](https://ollama.com/library/dolphin-mixtral) mit `ollama pull dolphin-mixtral`
+- [llama2-uncensored](https://ollama.com/library/llama2-uncensored) mit `ollama pull llama2-uncensored`
 
-Das ausgewählte Browsermodell verarbeitet gekürzte Nachrichten, bis zu zwei ältere thematisch passende Fragen und relevante Textauszüge lokal. Die Bibliothek für die Ausführung wird über jsDelivr eingebunden. Externer Code hat Zugriff auf die Seite. Für vertrauliche Inhalte solltest du das berücksichtigen. Das kleine Modell kann Fehler machen.
+Starte [Ollama](https://ollama.com/) lokal und führe den Befehl für dein gewünschtes Modell aus. Wähle es dann in NOVA aus. NOVA prüft den lokalen Namen mit dem Tag `latest` auf 127.0.0.1 an Port 11434. Verwende Originalmodelle, da umbenannte Modelle denselben Namen tragen können.
 
-Mit **Vergleiche Quellen zu Raumfahrt** erhältst du Fundstellen verschiedener Anbieter im aktuellen Index. Die Ausgabe kennzeichnet reine Überschriften. Sie ersetzt keine Faktenprüfung. Unter **Synapsen** kannst du Begriffe eingeben und im Netz weitere Begriffe anklicken.
+Bei Verbindungsproblemen prüfe die [Freigabe](https://docs.ollama.com/faq) für https://brunoido90.github.io. Sie gilt für alle Seiten dieses Ursprungs. Halte den Dienst lokal und vermeide pauschale Freigaben. Der Dienst erhält Nachrichten, Gesprächskontext und passende Textauszüge.
 
 ### Gespräche ausprobieren
 
@@ -37,7 +35,7 @@ Beim Sprechen wartet NOVA in unterstützten Browsern nach einem erkannten Satz e
 
 NOVA lädt ihr [Wortfolgemodell](https://brunoido90.github.io/NOVA-AI/nova-model.json) automatisch von GitHub Pages. Der GitHub-Workflow trainiert es etwa alle sechs Stunden aus den aktuell gesammelten öffentlichen Überschriften und Wikipedia-Auszügen. Es zählt Wörter und Wortpaare und schätzt, wie wahrscheinlich ein Wort auf ein anderes folgt. NOVA bewertet damit passende Textstellen. Das Modell kann keine freien Texte wie ein großes Sprachmodell erzeugen.
 
-Im Modus **Gespräch** nutzt NOVA zusätzlich eine bereits verfügbare deutsche Geräte-KI, wenn der Browser sie anbietet. Andernfalls antwortet der Basisdialog mit Gesprächsmustern und Auszügen. **Quellensuche** zeigt die direkten Treffer.
+Ohne verbundenes Modell antwortet der Basisdialog mit Gesprächsmustern und Auszügen. **Quellensuche** zeigt die direkten Treffer.
 
 NOVA gewichtet bekannte Wortpaare aus deinen eigenen Eingaben innerhalb der letzten 100 Chatnachrichten lokal. **Neuer Chat** löscht den Verlauf und setzt diese Anpassung zurück. Das öffentliche Modell erhält keine Chatbeiträge. Sprachdienste können Audio unabhängig davon online verarbeiten.
 
