@@ -1,4 +1,4 @@
-# NOVA AI 3.0
+# NOVA AI 3.1
 
 ## [🚀 NOVA direkt im Browser starten](https://brunoido90.github.io/NOVA-AI/)
 
@@ -13,10 +13,13 @@ Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen
 Öffne **Gespräch & KI** in der Seitenleiste. Auf dem Handy erreichst du sie über ☰.
 
 - **Automatisch · sparsam** nutzt eine bereits verfügbare Geräte-KI oder den deutschsprachigen Basisdialog.
-- **Lokal · Qwen 1.5B** startet ein zusätzliches neuronales Sprachmodell mit [WebLLM](https://webllm.mlc.ai/). Dafür brauchst du WebGPU, freien Grafikspeicher und beim ersten Start ungefähr 1–2 GB Download. Die Auswahl gilt für die aktuelle Sitzung. Vor dem Download fragt NOVA nach. Erst wenn oben „Qwen 1.5B“ steht, ist das Modell bereit.
+- **Im Browser** stehen Qwen 2.5 mit 0.5B, 1.5B und 3B sowie Hermes 3 mit 8B zur Wahl. Beginne bei wenig Speicher mit 0.5B. [WebLLM](https://webllm.mlc.ai/) benötigt WebGPU und freien Grafikspeicher. NOVA zeigt vor dem Download die geschätzte Größe an. Warte, bis oben der Modellname erscheint. Die Auswahl gilt für diese Sitzung.
+- **Ollama oder LM Studio** benötigen einen laufenden lokalen Server auf 127.0.0.1 mit Port 11434 bzw. 1234. Wähle unter **Verarbeitung** den Dienst, klicke auf **Modelle suchen** und wähle ein lokal ausgeführtes Chatmodell. Der Dienst erhält auch Gesprächskontext und passende Dateiauszüge. Verwende keine Cloud-Weiterleitung.
+- Für weniger gefilterte Antworten kannst du in Ollama [Dolphin Mistral](https://ollama.com/library/dolphin-mistral) separat mit `ollama pull dolphin-mistral` laden. Das Antwortverhalten hängt vom Modell ab.
+- Bei Verbindungsproblemen prüfe die [Ollama-Freigabe](https://docs.ollama.com/faq) für den Ursprung `https://brunoido90.github.io`. Die Freigabe gilt für alle Seiten dieses Ursprungs. Halte den Server lokal und vermeide pauschale Freigaben. NOVA unterstützt keine Serveranmeldung. Falls der Browser den Zugriff sperrt, nutze ein Browsermodell.
 - Bei lokaler KI kannst du den Antwortstil und die Sprache auswählen. Die Spracheinstellung gilt auch für das Mikrofon. Verfügbare Stimmen hängen vom Gerät ab. Der Textchat bleibt stumm.
 
-Qwen verarbeitet gekürzte Nachrichten, bis zu zwei ältere thematisch passende Fragen und relevante Textauszüge lokal. Die Bibliothek für die Ausführung wird über jsDelivr eingebunden. Externer Code hat Zugriff auf die Seite. Für vertrauliche Inhalte solltest du das berücksichtigen. Das kleine Modell kann Fehler machen.
+Das ausgewählte Browsermodell verarbeitet gekürzte Nachrichten, bis zu zwei ältere thematisch passende Fragen und relevante Textauszüge lokal. Die Bibliothek für die Ausführung wird über jsDelivr eingebunden. Externer Code hat Zugriff auf die Seite. Für vertrauliche Inhalte solltest du das berücksichtigen. Das kleine Modell kann Fehler machen.
 
 Mit **Vergleiche Quellen zu Raumfahrt** erhältst du Fundstellen verschiedener Anbieter im aktuellen Index. Die Ausgabe kennzeichnet reine Überschriften. Sie ersetzt keine Faktenprüfung. Unter **Synapsen** kannst du Begriffe eingeben und im Netz weitere Begriffe anklicken.
 
