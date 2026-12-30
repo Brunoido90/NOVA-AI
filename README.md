@@ -1,4 +1,4 @@
-# NOVA AI 3.2
+# NOVA AI 3.3
 
 ## [🚀 NOVA direkt im Browser starten](https://brunoido90.github.io/NOVA-AI/)
 
@@ -8,18 +8,14 @@ Für die Grundfunktionen brauchst du weder eine Installation noch ein GitHub-Kon
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
 
-### Lokale Chatmodelle mit Ollama
+### Chatmodelle im Browser
 
-Unter **Gespräch & KI → Ollama · Uncensored** stehen ausschließlich diese vier Modelle zur Wahl. Die Bezeichnung stammt aus dem Ollama-Katalog. Wie ein Modell antwortet, kann variieren.
+Öffne **Gespräch & KI → Browser-KI · Uncensored**. Mit der Auswahl startet der Download. Warte auf „ist bereit“ und stelle dann deine Frage im Modus **Gespräch**.
 
-- [dolphin-phi](https://ollama.com/library/dolphin-phi) mit `ollama pull dolphin-phi`
-- [dolphin-mistral](https://ollama.com/library/dolphin-mistral) mit `ollama pull dolphin-mistral`
-- [dolphin-mixtral](https://ollama.com/library/dolphin-mixtral) mit `ollama pull dolphin-mixtral`
-- [llama2-uncensored](https://ollama.com/library/llama2-uncensored) mit `ollama pull llama2-uncensored`
+- [Qwen3 Uncensored](https://huggingface.co/Null-Guard/Qwen3-0.6B-Uncensored-GGUF) benötigt ungefähr 397 MB Download.
+- [Qwen2.5 Abliterated](https://huggingface.co/tinyopsec/Qwen2.5-0.5B-abliterated-GGUF) benötigt ungefähr 429 MB Download.
 
-Starte [Ollama](https://ollama.com/) lokal und führe den Befehl für dein gewünschtes Modell aus. Wähle es dann in NOVA aus. NOVA prüft den lokalen Namen mit dem Tag `latest` auf 127.0.0.1 an Port 11434. Verwende Originalmodelle, da umbenannte Modelle denselben Namen tragen können.
-
-Bei Verbindungsproblemen prüfe die [Freigabe](https://docs.ollama.com/faq) für https://brunoido90.github.io. Sie gilt für alle Seiten dieses Ursprungs. Halte den Dienst lokal und vermeide pauschale Freigaben. Der Dienst erhält Nachrichten, Gesprächskontext und passende Textauszüge.
+Beide Anbieter kennzeichnen ihre Varianten als „uncensored“. Einzelne Antworten können trotzdem Einschränkungen enthalten. Die Modelle laufen lokal mit WebAssembly auf der CPU. Du brauchst keinen API-Schlüssel und keine zusätzliche Installation. Die Laufzeit von jsDelivr hat Zugriff auf die Seite. Plane zusätzlichen Arbeitsspeicher ein. Bei einem Neustart kann der Browser die Datei erneut laden. Mit „Basisdialog ohne KI“ gibst du den Modellspeicher wieder frei.
 
 ### Gespräche ausprobieren
 
