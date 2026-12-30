@@ -1,4 +1,4 @@
-# NOVA AI
+# NOVA AI 3.0
 
 ## [🚀 NOVA direkt im Browser starten](https://brunoido90.github.io/NOVA-AI/)
 
@@ -7,6 +7,18 @@ Du brauchst weder eine Installation noch ein GitHub-Konto. Öffne den Link auf d
 **Zum Ausprobieren** schreibe „Quiz“ oder stelle eine Frage zu einem Begriff aus den Online-Quellen.
 
 Chatnachrichten werden nicht als Wissensquelle übernommen. Frühere Chatnotizen bleiben als Archiv im Browser und sind von der Suche und dem Begriffsnetz ausgeschlossen. Hochgeladene Dateien und eigene Rechner bleiben lokal.
+
+### Freie Gespräche auf dem eigenen Gerät
+
+Öffne **Gespräch & KI** in der Seitenleiste. Auf dem Handy erreichst du sie über ☰.
+
+- **Automatisch · sparsam** nutzt eine bereits verfügbare Geräte-KI oder den deutschsprachigen Basisdialog.
+- **Lokal · Qwen 1.5B** startet ein zusätzliches neuronales Sprachmodell mit [WebLLM](https://webllm.mlc.ai/). Dafür brauchst du WebGPU, freien Grafikspeicher und beim ersten Start ungefähr 1–2 GB Download. Die Auswahl gilt für die aktuelle Sitzung. Vor dem Download fragt NOVA nach. Erst wenn oben „Qwen 1.5B“ steht, ist das Modell bereit.
+- Bei lokaler KI kannst du den Antwortstil und die Sprache auswählen. Die Spracheinstellung gilt auch für das Mikrofon. Verfügbare Stimmen hängen vom Gerät ab. Der Textchat bleibt stumm.
+
+Qwen verarbeitet gekürzte Nachrichten, bis zu zwei ältere thematisch passende Fragen und relevante Textauszüge lokal. Die Bibliothek für die Ausführung wird über jsDelivr eingebunden. Externer Code hat Zugriff auf die Seite. Für vertrauliche Inhalte solltest du das berücksichtigen. Das kleine Modell kann Fehler machen.
+
+Mit **Vergleiche Quellen zu Raumfahrt** erhältst du Fundstellen verschiedener Anbieter im aktuellen Index. Die Ausgabe kennzeichnet reine Überschriften. Sie ersetzt keine Faktenprüfung. Unter **Synapsen** kannst du Begriffe eingeben und im Netz weitere Begriffe anklicken.
 
 ### Gespräche ausprobieren
 
